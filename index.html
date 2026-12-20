@@ -24,7 +24,13 @@ header{background:var(--red);color:var(--onred);padding:18px 16px 16px;position:
 .logo{width:46px;height:46px;border-radius:50%;background:var(--onred);color:var(--red);display:grid;place-items:center;font-weight:700;font-size:15px;line-height:1;flex:none}
 .bt{flex:1;min-width:0}
 .hbtn{flex:none;border:1.5px solid var(--onred);color:var(--onred);text-decoration:none;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
-.hacts{display:flex;gap:6px;flex:none}
+.hacts{display:flex;gap:6px;flex:none;align-items:center}
+#hInst{background:var(--onred);color:var(--red)}
+.steps2{display:grid;gap:10px;margin-top:12px}
+.steps2 p{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5}
+.steps2 b.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:14px}
+.ibox{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.ibox h3{font-size:16px}
 .hbtn.sz{padding:6px 10px;font-size:13px;line-height:1.15;text-align:center}
 .hcart{position:relative;flex:none;width:40px;height:40px;border-radius:50%;background:var(--onred);color:var(--red);display:grid;place-items:center}
 .hcart svg{width:22px;height:22px}
@@ -95,7 +101,7 @@ textarea{background:var(--bg);color:var(--ink);width:100%;min-height:150px;borde
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">ກຂຄ</div><div class="bt"><h1 id="shop"></h1><p id="tag"></p></div><div class="hacts"><a class="hbtn sz" id="hChat" target="_blank" rel="noopener">ຖາມເບີ<br>ຂະໜາດ</a><button class="hcart" id="hCart" aria-label="ເບິ່ງກະຕ່າ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><b id="hN"></b></button></div></div></header>
+<header><div class="brand"><div class="logo">ກຂຄ</div><div class="bt"><h1 id="shop"></h1><p id="tag"></p></div><div class="hacts"><button class="hbtn sz" id="hInst">ຕິດຕັ້ງ<br>ແອັບ</button><a class="hbtn sz" id="hChat" target="_blank" rel="noopener">ຖາມເບີ<br>ຂະໜາດ</a><button class="hcart" id="hCart" aria-label="ເບິ່ງກະຕ່າ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><b id="hN"></b></button></div></div></header>
 <div class="info"><span class="ready">✓ ສິນຄ້າພ້ອມສົ່ງ</span><span id="since"></span><span id="hours"></span></div>
 <main class="grid" id="grid"></main>
 <footer class="foot" id="foot"></footer>
@@ -229,6 +235,24 @@ function openCart(){
     try{await navigator.clipboard.writeText(t);toast("ກັອບອໍເດີແລ້ວ ໄປວາງໃນແຊັດຮ້ານໄດ້ເລີຍ")}catch(err){const ta=$("#t");ta.value=t;ta.hidden=false;ta.focus();ta.select();toast("ກົດຄ້າງ ແລ້ວກັອບຂໍ້ຄວາມນີ້")}
   };
 }
+// ປຸ່ມຕິດຕັ້ງແອັບ: Android ໃຊ້ໜ້າຕ່າງຕິດຕັ້ງຂອງ Chrome, iPhone ສະແດງວິທີເພີ່ມໃສ່ໜ້າຈໍຫຼັກ
+let instEvt=null;
+const isApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if(isApp())$("#hInst").hidden=true;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEvt=e});
+addEventListener("appinstalled",()=>{$("#hInst").hidden=true;closeSheet();toast("ຕິດຕັ້ງແອັບແລ້ວ")});
+$("#hInst").onclick=async()=>{
+  if(instEvt){instEvt.prompt();const r=await instEvt.userChoice;instEvt=null;if(r.outcome==="accepted")$("#hInst").hidden=true;return}
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),inapp=/FBAN|FBAV|FB_IAB|Instagram|Line\//.test(ua);
+  const st=a=>`<div class="steps2">${a.map((t,i)=>`<p><b class="n">${i+1}</b><span>${t}</span></p>`).join("")}</div>`;
+  const iosBox=`<div class="ibox"><h3>iPhone · iPad (Safari)</h3>${st(["ກົດປຸ່ມ ແບ່ງປັນ (ສີ່ຫຼ່ຽມມີລູກສອນຂຶ້ນ) ຢູ່ລຸ່ມຈໍ","ເລື່ອນລົງ ແລ້ວກົດ <b>ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ</b> (Add to Home Screen)","ກົດ <b>ເພີ່ມ</b> (Add) ຢູ່ມຸມຂວາເທິງ"])}</div>`;
+  const andBox=`<div class="ibox"><h3>Android (Chrome)</h3>${st(["ກົດປຸ່ມ ⋮ ຢູ່ມຸມຂວາເທິງ","ກົດ <b>ຕິດຕັ້ງແອັບ</b> ຫຼື <b>ເພີ່ມໃສ່ໜ້າຈໍຫຼັກ</b>","ກົດ <b>ຕິດຕັ້ງ</b> ອີກເທື່ອໜຶ່ງ"])}</div>`;
+  openSheet(`<button class="close" id="x">×</button><div class="in" style="padding-top:20px"><h2>ຕິດຕັ້ງແອັບ ກ ຂ ຄ</h2>
+  <p class="note" style="margin-top:6px">ຕິດຕັ້ງແລ້ວ ຈະມີໄອຄອນ ກ ຂ ຄ ຢູ່ໜ້າຈໍໂທລະສັບ ກົດເຂົ້າຮ້ານໄດ້ທັນທີ ບໍ່ຕ້ອງຫາລິ້ງ</p>
+  ${inapp?`<div class="safe" style="margin-top:12px"><b>ເປີດຢູ່ໃນ Facebook ຫຼື Messenger ຢູ່:</b> ກົດ ⋯ ຢູ່ມຸມຂວາເທິງ ແລ້ວເລືອກ <b>ເປີດໃນ ${ios?"Safari":"Chrome"}</b> ກ່ອນ ຈຶ່ງຕິດຕັ້ງໄດ້</div>`:""}
+  ${ios?iosBox+andBox:andBox+iosBox}</div>`);
+  $("#x").onclick=closeSheet;
+};
 function toast(s){const t=$("#toast");t.textContent=s;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",2200)}
 grid();
 </script>
