@@ -43,6 +43,14 @@ header{background:var(--red);color:var(--onred);padding:18px 16px 16px;position:
 .foot a{color:var(--red)}
 .brand h1{font-size:18px;font-weight:700}
 .brand p{font-size:13px;opacity:.9}
+.find{display:flex;align-items:center;gap:8px;max-width:900px;margin:12px auto 0;background:var(--card);color:var(--ink);border-radius:12px;padding:0 6px 0 12px;height:46px}
+.find svg{width:20px;height:20px;flex:none;color:var(--mute)}
+.find input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:inherit;font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}
+.find input::-webkit-search-cancel-button{display:none}
+.find:focus-within{box-shadow:0 0 0 3px rgba(255,255,255,.45)}
+#qx{width:36px;height:36px;font-size:22px;color:var(--mute);flex:none}
+.none{grid-column:1/-1;text-align:center;padding:40px 16px;color:var(--mute);line-height:1.6}
+.none button{color:var(--red);font-weight:600;border:1.5px solid var(--red);border-radius:12px;padding:10px 18px;margin-top:12px}
 .info{max-width:900px;margin:12px auto 0;padding:0 16px;font-size:13px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap}
 .info span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
 .info span.ready{color:#1a7f37;border-color:#1a7f37;font-weight:600}
@@ -107,7 +115,7 @@ textarea{background:var(--bg);color:var(--ink);width:100%;min-height:150px;borde
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">ກຂຄ</div><div class="bt"><h1 id="shop"></h1><p id="tag"></p></div><div class="hacts"><button class="hbtn sz" id="hInst">ຕິດຕັ້ງ<br>ແອັບ</button><a class="hbtn sz" id="hChat" target="_blank" rel="noopener">ຖາມເບີ<br>ຂະໜາດ</a><button class="hcart" id="hCart" aria-label="ເບິ່ງກະຕ່າ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><b id="hN"></b></button></div></div></header>
+<header><div class="brand"><div class="logo">ກຂຄ</div><div class="bt"><h1 id="shop"></h1><p id="tag"></p></div><div class="hacts"><button class="hbtn sz" id="hInst">ຕິດຕັ້ງ<br>ແອັບ</button><a class="hbtn sz" id="hChat" target="_blank" rel="noopener">ຖາມເບີ<br>ຂະໜາດ</a><button class="hcart" id="hCart" aria-label="ເບິ່ງກະຕ່າ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><b id="hN"></b></button></div></div><form class="find" id="find" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ຄົ້ນຫາ" placeholder="ຄົ້ນຫາລະຫັດ ເຊັ່ນ 022 ຫຼື ຊື່ ສີ"><button type="button" id="qx" aria-label="ລຶບຄຳຄົ້ນຫາ" hidden>×</button></form></header>
 <div class="info"><span class="ready">✓ ສິນຄ້າພ້ອມສົ່ງ</span><span id="since"></span><span id="hours"></span></div>
 <main class="grid" id="grid"></main>
 <footer class="foot" id="foot"></footer>
@@ -133,9 +141,19 @@ const waLink=t=>"https://wa.me/"+CFG.whatsapp+(t?"?text="+encodeURIComponent(t):
 if(CFG.whatsapp){$("#hChat").href=waLink("ສະບາຍດີ ກ ຂ ຄ ຂໍຖາມເບີ ແລະ ຂະໜາດເສື້ອແດ່ (ລະຫັດ: ...) ຂ້ອຍສູງ ... ໜັກ ...");}else{$("#hChat").hidden=true}
 $("#foot").innerHTML=`<b>ຕິດຕໍ່ ${esc(CFG.shop)}</b><span>ໂທ ຫຼື WhatsApp: <b class="sel">${esc(CFG.phoneShow||"")}</b></span>${CFG.whatsapp?`<a href="${waLink("ສະບາຍດີ ກ ຂ ຄ ຂໍສອບຖາມແດ່")}" target="_blank" rel="noopener">ແຊັດທາງ WhatsApp</a>`:""}<span>${esc(CFG.hours)}</span>${CFG.address?`<span>ໜ້າຮ້ານ: ${esc(CFG.address)}</span>`:""}${CFG.mapUrl?`<a href="${esc(CFG.mapUrl)}" target="_blank" rel="noopener">ເປີດແຜນທີ່ Google Maps</a>`:""}`;
 
+// ຄົ້ນຫາ: ພິມເລກ (22, 022, K022) = ຫາລະຫັດ ລະຫັດກົງຂຶ້ນກ່ອນ · ພິມຄຳ = ຫາໃນຊື່ ໝວດ ແລະ ສີ
+let query="";
+function found(){
+  const q=query.trim().toLowerCase(),m=q.replace(/\s/g,"").match(/^k?(\d+)$/),all=[...ITEMS].sort((a,b)=>b.best-a.best);
+  if(!q)return all;
+  if(m||q==="k"){const n=m?m[1]:"",ex="K"+n.padStart(3,"0"),rank=p=>p.id===ex?0:p.id.slice(1).startsWith(n)?1:2;
+    return all.filter(p=>p.id.slice(1).includes(n)||p.id===ex).sort((a,b)=>rank(a)-rank(b)||(a.id<b.id?-1:1))}
+  const w=q.split(/\s+/);
+  return all.filter(p=>{const s=[p.id,p.name,p.cat,...p.colors.map(c=>c.name)].join(" ").toLowerCase();return w.every(x=>s.includes(x))});
+}
 function grid(){
-  const sorted=[...ITEMS].sort((a,b)=>b.best-a.best);
-  $("#grid").innerHTML=sorted.map(p=>`
+  const sorted=found();
+  $("#grid").innerHTML=!sorted.length?`<div class="none">ບໍ່ພົບ "${esc(query.trim())}"<br>ລອງພິມສະເພາະເລກລະຫັດ ເຊັ່ນ 022<br><button id="qall">ເບິ່ງທັງໝົດ</button></div>`:sorted.map(p=>`
   <button class="card" data-id="${p.id}">
     ${!lv(p,-1,-1)?'<span class="tag out">ໝົດ</span>':!p.price?'<span class="tag">ເຊວ</span>':p.best?'<span class="tag">ຂາຍດີ</span>':p.old?'<span class="tag">ໂປຣ</span>':''}
     <img src="${p.photos[0]}" alt="${p.name}" loading="lazy">
@@ -143,7 +161,13 @@ function grid(){
     <div class="dots">${p.colors.slice(0,6).map(c=>`<i class="dot" style="background:${c.hex}"></i>`).join("")}<span>${!p.price?"ຫຼາຍສີ":p.colors.length+" ສີ"} · ${p.sizes.length===1?p.sizes[0]:p.sizes[0]+"-"+p.sizes[p.sizes.length-1]} · ${["<b>ໝົດແລ້ວ</b>",'<b class="low">ໃກ້ໝົດ</b>','<b class="rd">ພ້ອມສົ່ງ</b>'][lv(p,-1,-1)]}</span></div></div>
   </button>`).join("");
   document.querySelectorAll(".card").forEach(c=>c.onclick=()=>openItem(c.dataset.id));
+  if($("#qall"))$("#qall").onclick=()=>find("");
 }
+function find(v){query=v;if($("#q").value!==v)$("#q").value=v;$("#qx").hidden=!v;grid();scrollTo(0,0)}
+$("#q").oninput=e=>find(e.target.value);
+$("#qx").onclick=()=>{find("");$("#q").focus()};
+$("#find").onsubmit=e=>{e.preventDefault();$("#q").blur();const f=found(),n=query.replace(/\D/g,"");
+  const x=n&&/^\s*k?\s*\d+\s*$/i.test(query)&&f.find(p=>p.id==="K"+n.padStart(3,"0"))||(f.length===1&&f[0]);if(x)openItem(x.id)};
 
 function openSheet(html){const keep=$("#sheet").classList.contains("open")?$("#sheet").scrollTop:0;$("#sheet").innerHTML=html;$("#sheet").classList.add("open");$("#bg").classList.add("open");document.body.classList.add("lock");$("#sheet").scrollTop=keep}
 function closeSheet(){$("#sheet").classList.remove("open");$("#bg").classList.remove("open");document.body.classList.remove("lock")}
